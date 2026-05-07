@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Categories - TokenMate</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <h2 class="logo">TokenMate</h2>
+  <ul class="nav-links">
+    <li><a href="token.html">Home</a></li>
+    <li><a href="categories.html">Categories</a></li>
+    <li><a href="status.html">Status</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="#" onclick="logout()">Logout</a></li>
+  </ul>
+</nav>
+
+<section class="category-page">
+  <h1>Select Category</h1>
+  <div class="card-container">
+    <div class="card" onclick="selectCategory('Hospital')">
+      <span class="icon">🏥</span>
+      <h3>Hospital</h3>
+      <p>Reduce patient waiting time with smart tokens</p>
+    </div>
+
+    <div class="card" onclick="selectCategory('Office')">
+      <span class="icon">🏢</span>
+      <h3>Government Office</h3>
+      <p>Transparent & efficient public services</p>
+    </div>
+
+    <div class="card" onclick="selectCategory('Bank')">
+      <span class="icon">🏦</span>
+      <h3>Bank</h3>
+      <p>Fast and crowd-free banking experience</p>
+    </div>
+  </div>
+  <h2 id="selectedCategory"></h2>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

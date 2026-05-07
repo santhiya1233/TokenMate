@@ -1,0 +1,329 @@
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== BODY & BACKGROUND ===== */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b0b12, #1a0f2e, #2a135c);
+  background-size: 600% 600%;
+  animation: gradientBG 15s ease infinite;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Gradient animation */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  width: 100%;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(18, 18, 30, 0.95);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.8);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #a970ff;
+}
+
+.navbar .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar .nav-links li a {
+  text-decoration: none;
+  color: #d6d6ff;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar .nav-links li a:hover {
+  color: #a970ff;
+}
+
+/* ===== HERO SECTION ===== */
+.section.hero {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+  text-align: center;
+  color: #fff;
+  animation: fadeIn 1s ease forwards;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 15px rgba(169,112,255,0.6);
+  animation: slideInTop 1s ease forwards;
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin-bottom: 35px;
+  color: #cfcfff;
+  text-shadow: 0 0 8px rgba(0,0,0,0.7);
+}
+
+/* ===== BUTTON ===== */
+.button-spark, .login-box button {
+  padding: 15px 35px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(90deg, #7f3cff, #4b1cb8);
+  background-size: 400% 400%;
+  animation: buttonGradient 5s ease infinite;
+  box-shadow: 0 10px 25px rgba(127,60,255,0.6);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.button-spark:hover, .login-box button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(127,60,255,0.8);
+}
+
+/* Button gradient animation */
+@keyframes buttonGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== LOGIN PAGE ===== */
+body.login-body {
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  background: rgba(20, 20, 35, 0.95);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+  border: 2px solid #7f3cff;
+  transform: translateY(-50px);
+  opacity: 0;
+  animation: fadeInUp 1s forwards;
+}
+
+.login-box h2 {
+  font-size: 28px;
+  color: #eaeaff;
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  color: #b8b8e6;
+  margin-bottom: 25px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 2px solid #2a2a45;
+  outline: none;
+  font-size: 16px;
+  background: #0e0e1a;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.login-box input:focus {
+  border-color: #7f3cff;
+  box-shadow: 0 0 12px rgba(127,60,255,0.6);
+}
+
+/* ===== CATEGORIES PAGE ===== */
+.category-page {
+  width: 90%;
+  max-width: 1200px;
+  padding: 50px 20px;
+  text-align: center;
+  color: #fff;
+  animation: fadeIn 1s ease forwards;
+}
+
+.category-page h1 ,h2{
+  font-size: 36px;
+  margin-bottom: 40px;
+  text-shadow: 0 0 12px rgba(127,60,255,0.6);
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.card {
+  background: rgba(20,20,35,0.95);
+  color: #e0e0ff;
+  width: 250px;
+  padding: 25px 20px;
+  border-radius: 20px;
+  box-shadow: 0 18px 35px rgba(0,0,0,0.9);
+  cursor: pointer;
+  transition: 0.4s;
+  transform: translateY(-20px);
+  opacity: 0;
+  animation: cardFadeIn 0.8s forwards;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 25px 50px rgba(127,60,255,0.6);
+  border: 2px solid #7f3cff;
+}
+
+.card .icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #b5b5e0;
+}
+
+/* ===== ABOUT & CONTACT ===== */
+.about-page, .contact-page {
+  background: rgba(18,18,30,0.95);
+  color: #e0e0ff;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.9);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInTop {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardFadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .card-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+/* ===============================
+   GLASSMORPHISM EFFECT
+================================ */
+.navbar,
+.card,
+.login-box,
+.about-page,
+.contact-page {
+  background: rgba(20, 20, 40, 0.55) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(127, 60, 255, 0.25);
+}
+
+/* ===============================
+   NEON VIOLET HOVER EFFECT
+================================ */
+.card:hover,
+.button-spark:hover,
+.login-box button:hover {
+  box-shadow:
+    0 0 10px rgba(127, 60, 255, 0.6),
+    0 0 20px rgba(127, 60, 255, 0.6),
+    0 0 40px rgba(127, 60, 255, 0.8);
+}
+
+/* Neon underline hover for navbar */
+.navbar .nav-links li a {
+  position: relative;
+}
+
+.navbar .nav-links li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: #7f3cff;
+  box-shadow: 0 0 8px #7f3cff;
+  transition: width 0.3s ease;
+}
+
+.navbar .nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* ===============================
+   GLASS INPUT EFFECT
+================================ */
+.login-box input {
+  background: rgba(15, 15, 30, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(127, 60, 255, 0.4);
+}
+
+/* ===============================
+   SOFT NEON TEXT GLOW
+================================ */
+.logo,
+.hero-content h1 {
+  text-shadow:
+    0 0 8px rgba(127, 60, 255, 0.6),
+    0 0 16px rgba(127, 60, 255, 0.6);
+}
+
+/* ===============================
+   GLASS CARD ANIMATION
+================================ */
+.card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}

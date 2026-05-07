@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TokenMate</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h2 class="logo">TokenMate</h2>
+  <ul class="nav-links">
+    <li><a href="token.html">Home</a></li>
+    <li><a href="categories.html">Categories</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="#" onclick="logout()">Logout</a></li>
+  </ul>
+</nav>
+
+<!-- HOME / HERO -->
+<section class="section hero">
+  <div class="hero-content">
+    <h1>Smart Queue. Zero Confusion.</h1>
+    <p>TokenMate is a modern digital token system designed to replace physical queues with a simple web solution.</p>
+    <button class="button-spark" onclick="window.location.href='categories.html'">Get Token</button>
+  </div>
+</section>
+
+<script>
+async function generateToken() {
+  try {
+    const res = await fetch("http://localhost:5000/api/token/generate", {
+      method: "POST"
+    });
+
+    const data = await res.json();
+    document.getElementById("tokenResult").innerText =
+      "Your Token Number: " + data.tokenNumber;
+  } catch (err) {
+    document.getElementById("tokenResult").innerText =
+      "Server not reachable";
+  }
+}
+
+function logout() {
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

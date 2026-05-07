@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TokenMate | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+
+  <div class="login-box">
+    <h2 id="title">TokenMate</h2>
+    <p id="subtitle">Login to Continue</p>
+
+    <!-- Name (Only for Register) -->
+    <input type="text" id="name" placeholder="Enter your name" style="display:none;">
+
+    <input type="tel" id="mobile" placeholder="Enter mobile number" required>
+    <input type="password" id="password" placeholder="Enter password" required>
+
+    <p id="error" style="color:red;"></p>
+
+    <button id="mainBtn" onclick="login()">Login</button>
+
+    <p style="margin-top:15px;">
+      <span id="toggleText">New user?</span>
+      <a href="#" onclick="toggleForm()">Create account</a>
+    </p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
